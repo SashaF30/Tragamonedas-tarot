@@ -1,0 +1,330 @@
+/* ===== FONDO GENERAL ===== */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(180deg, #f3c7d3, #e7a9bb);
+}
+
+/* ===== CONTENEDOR ===== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== MAQUINA ===== */
+.slot-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* 🔑 FIX */
+  height: 500px;
+  justify-content: space-between;
+}
+
+/* 🔑 NUEVO: header estable */
+.slot-header {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.maquina {
+  width: 340px;
+  background: #c96f88;
+  border: 6px solid #9e4f66;
+  border-radius: 35px 35px 25px 25px;
+  padding: 25px 20px 30px;
+  text-align: center;
+  position: relative;
+
+  /* 🔑 FIX */
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  box-shadow:
+    inset 0 6px 10px rgba(255, 255, 255, 0.25),
+    0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* ===== TECHO ===== */
+.techo {
+  width: 180px;
+  height: 28px;
+  background: #b85c74;
+  border-radius: 20px 20px 8px 8px;
+  margin: 0 auto 12px;
+}
+
+/* ===== TITULO ===== */
+.titulo {
+  color: #fff4f7;
+  margin: 0 0 18px;
+  font-size: 28px;
+}
+
+/* ===== PANTALLA ===== */
+.pantalla {
+  background: #fff7fa;
+  border: 5px solid #a95268;
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+/* ===== REEL (CONTENEDOR) ===== */
+.reel {
+  width: 85px;
+  height: 120px;
+  background: #ffe7ef;
+  border: 3px solid #d68aa0;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  position: relative;
+}
+
+/* ===== IMAGEN ===== */
+.reel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== SOMBRA ARRIBA Y ABAJO (EFECTO SLOT) ===== */
+.reel::before,
+.reel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reel::before {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 231, 239, 0.95),
+    rgba(255, 231, 239, 0)
+  );
+}
+
+.reel::after {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(255, 231, 239, 0.95),
+    rgba(255, 231, 239, 0)
+  );
+}
+
+/* ===== ANIMACION DE GIRO ===== */
+.spinning .reel-img {
+  animation: slotSpin 0.08s linear infinite;
+}
+
+@keyframes slotSpin {
+  0% {
+    transform: translateY(0) scaleY(1);
+    filter: blur(0px);
+    opacity: 1;
+  }
+
+  25% {
+    transform: translateY(-25px) scaleY(0.8);
+    filter: blur(2px);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: translateY(25px) scaleY(0.6);
+    filter: blur(4px);
+    opacity: 0.3;
+  }
+
+  75% {
+    transform: translateY(-20px) scaleY(0.85);
+    filter: blur(2px);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: translateY(0) scaleY(1);
+    filter: blur(0px);
+    opacity: 1;
+  }
+}
+
+/* ===== LINEAS DE MOVIMIENTO ===== */
+.reel-motion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.spinning .reel-motion {
+  opacity: 1;
+  animation: motionFlash 0.1s linear infinite;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 6px,
+    rgba(255, 255, 255, 0.3) 8px,
+    rgba(255, 255, 255, 0) 12px
+  );
+}
+
+@keyframes motionFlash {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(20px);
+  }
+}
+
+/* ===== BOTON ===== */
+.boton {
+  background: #a84f67;
+  color: white;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 0 #7c374c;
+}
+
+.boton:hover {
+  background: #96445c;
+}
+
+.boton:active {
+  transform: translateY(2px);
+}
+
+/* ===== RESULTADO ===== */
+.resultado {
+  margin-top: 16px;
+  color: #fff7fa;
+  font-weight: bold;
+  font-size: 22px;
+}
+
+/* ===== LUCES ===== */
+.lucecitas {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.lucecitas span {
+  width: 18px;
+  height: 18px;
+  background: #f8bfd0;
+  border: 2px solid #9e4f66;
+  border-radius: 50%;
+}
+
+/* ===== BASE ===== */
+.base {
+  width: 390px;
+  height: 26px;
+  background: #8d3f56;
+  border-radius: 0 0 22px 22px;
+  margin-top: -18px;
+}
+
+/* ===== PALANCA ===== */
+.palanca {
+  position: absolute;
+  right: -38px;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+}
+
+.palanca-barra {
+  width: 10px;
+  height: 95px;
+  background: #7a4f57;
+  border-radius: 10px;
+}
+
+.palanca-bola {
+  width: 34px;
+  height: 34px;
+  background: #e8839e;
+  border: 4px solid #9e4f66;
+  border-radius: 50%;
+}
+
+/* ===== ANIMACION PALANCA ===== */
+.palanca-activa {
+  animation: moverPalanca 0.4s ease;
+}
+
+@keyframes moverPalanca {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(18deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ===== CARTEL GANADOR ===== */
+.cartel-ganador {
+  position: fixed;
+  inset: 0;
+  background: rgba(90, 35, 55, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.cartel-contenido {
+  background: linear-gradient(180deg, #f8d6e0, #e7a9bb);
+  border: 6px solid #9e4f66;
+  border-radius: 28px;
+  padding: 35px 30px;
+  text-align: center;
+
+  animation: zoomCartel 0.3s ease;
+}
+
+.cartel-contenido h2 {
+  font-size: 40px;
+  color: #8f3e55;
+}
+
+@keyframes zoomCartel {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
